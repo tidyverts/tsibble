@@ -2,6 +2,13 @@ url: https://tsibble.tidyverts.org
 
 template:
   bootstrap: 5
+  opengraph:
+    image:
+      src: pkgdown/social-card.png
+      alt: "The tsibble hex sticker"
+    twitter:
+      creator: "@mitchoharawild"
+      card: summary
   bootswatch: cosmo
   params:
     ganalytics: UA-83007123-4
