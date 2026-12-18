@@ -115,7 +115,7 @@ yearmonth.yearmonth <- function(x, ...) {
 
 #' @export
 yearmonth.numeric <- function(x, ...) {
-  new_yearmonth(0) + x
+  new_yearmonth(rep(0, length(x))) + x
 }
 
 #' @export

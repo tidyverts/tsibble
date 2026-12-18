@@ -102,3 +102,7 @@ test_that("yearmonth() for `202012` #264", {
   expect_warning(yearmonth("202012"), "unexpected")
   expect_identical(yearmonth("202012", format = "%Y%m"), yearmonth("2020-12-01"))
 })
+
+test_that("yearmonth() handles zero-length numeric input", {
+  expect_identical(yearmonth(integer()), yearmonth()[0])
+})

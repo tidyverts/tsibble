@@ -125,3 +125,8 @@ test_that("yearquarter() set operations", {
     yearquarter("2020 Q1") + setdiff(0:6, 3:9))
 })
 
+
+test_that("yearquarter() handles zero-length input", {
+  expect_identical(yearquarter(character()), yearquarter()[0])
+  expect_identical(yearquarter(integer()), yearquarter()[0])
+})

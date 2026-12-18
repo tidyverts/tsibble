@@ -131,7 +131,7 @@ yearquarter.yearquarter <- function(x, fiscal_start = attr(x, "fiscal_start")) {
 
 #' @export
 yearquarter.numeric <- function(x, fiscal_start = 1) {
-  date0 <- make_date(1969 + as.integer(fiscal_start == 1), fiscal_start)
+  date0 <- rep(make_date(1969 + as.integer(fiscal_start == 1), fiscal_start), length(x))
   new_yearquarter(date0 + period(month = x * 3), fiscal_start)
 }
 
