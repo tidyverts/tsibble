@@ -31,13 +31,13 @@ test_that("as.period() & as.duration()", {
 test_that("interval_pull.POSIXt() keeps whole days as hours (#286)", {
   origin <- as.POSIXct("2017-01-01", tz = "UTC")
   expect_identical(
-    format_interval(interval_pull(origin + 86400 * 0:3)), "24h"
+    format(interval_pull(origin + 86400 * 0:3)), "24h"
   )
   expect_identical(
-    format_interval(interval_pull(origin + 86400 * c(0, 2, 4))), "48h"
+    format(interval_pull(origin + 86400 * c(0, 2, 4))), "48h"
   )
   expect_identical(
-    format_interval(interval_pull(origin + 36 * 3600 * 0:3)), "36h"
+    format(interval_pull(origin + 36 * 3600 * 0:3)), "36h"
   )
   expect_identical(
     default_time_units(interval_pull(origin + 86400 * 0:3)), 86400
@@ -49,5 +49,5 @@ test_that("interval_pull.POSIXt() keeps whole days as hours (#286)", {
     index = time
   )
   expect_true(is_regular(tsbl))
-  expect_identical(format_interval(interval(tsbl)), "24h")
+  expect_identical(format(interval(tsbl)), "24h")
 })
