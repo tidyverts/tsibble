@@ -82,3 +82,17 @@ with_anytime_formats <- function(expr, formats_before = NULL, formats_after = NU
   addFormats(rev(c(formats_before, old_formats, formats_after)))
   expr
 }
+
+# anytime::assertDate() and assertTime() signal a warning about NA conversion
+# immediately before raising their own (more informative) error. Muffle only
+# that redundant warning, so any other warning still surfaces.
+assert_anytime <- function(expr) {
+  withCallingHandlers(
+    expr,
+    warning = function(w) {
+      if (grepl("^Input conversion", conditionMessage(w))) {
+        invokeRestart("muffleWarning")
+      }
+    }
+  )
+}

@@ -92,7 +92,7 @@ yearmonth.Date <- function(x, ...) {
 yearmonth.character <- function(x, format = NULL, ...) {
   fmts <- c("%B %Y", "%b %Y", "%Y M%m", "%Y m%m")
   dates <- with_anytime_formats({
-    assertDate(x)
+    assert_anytime(assertDate(x))
     anydate(x)
   }, formats_before = format, formats_after = fmts)
   if (is_null(format)) {

@@ -116,7 +116,7 @@ yearweek.character <- function(x,
     }
     convert_week_to_date(yr, week, week_start)
   } else {
-    assertDate(x)
+    assert_anytime(assertDate(x))
     yearweek(anydate(x), week_start)
   }
 }

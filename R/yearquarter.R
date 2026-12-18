@@ -108,7 +108,7 @@ yearquarter.character <- function(x, fiscal_start = 1) {
     }
     yearquarter(4 * (yr - 1970) + qtr - 1, fiscal_start)
   } else {
-    assertDate(x)
+    assert_anytime(assertDate(x))
     yearquarter(anydate(x), fiscal_start)
   }
 }
