@@ -15,6 +15,7 @@
   last week of a year could be given the wrong year, such as `1994 W01` instead of
   `1995 W01` for `yearweek(as.Date("1995-01-01"), week_start = 7)`. Only labels
   change, not the stored dates.
+* Fixed the check for an installed tidyr in `unnest_tsibble()`.
 
 # tsibble 1.2.0
 

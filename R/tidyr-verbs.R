@@ -136,7 +136,7 @@ unnest.tbl_ts <- function(data, ...) {
 #' @keywords internal
 #' @export
 unnest_tsibble <- function(data, cols, key = NULL, validate = TRUE) {
-  if (!is_installed("tidyr") && utils::packageVersion("tidyr") >= "0.9.0") {
+  if (!is_installed("tidyr", version = "1.0.0")) {
     abort("Package 'tidyr' (>= v1.0.0) required for `unnest_tsibble()`.")
   }
   cols <- enquo(cols)
