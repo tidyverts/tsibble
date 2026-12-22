@@ -473,3 +473,10 @@ test_that("tsibble() allows sequential column building #289", {
   expect_equal(result2$y, c(2, 4, 6, 8, 10))
   expect_equal(result2$z, c(3, 6, 9, 12, 15))
 })
+
+test_that("only the named index is checked", {
+  x <- tibble(t = as.Date("2020-01-01") + 0:2, q = structure(2020 + 0:2 / 12, class = "yearmon"))
+  expect_s3_class(as_tsibble(x, index = t), "tbl_ts")
+  expect_error(as_tsibble(x, index = q), "No index support")
+  expect_error(as_tsibble(tibble(t = "a"), index = t), "Unsupported index type: character")
+})

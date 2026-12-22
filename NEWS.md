@@ -31,6 +31,8 @@
 * The warning for unordered rows no longer suggests an empty column name for a
   tsibble without a key.
 * `vctrs::vec_slice()` keeps an irregular tsibble irregular.
+* `as_tsibble()` with a named `index` no longer checks the other columns, which gave
+  an error if one of them was `yearmon` or `yearqtr`.
 
 # tsibble 1.2.0
 

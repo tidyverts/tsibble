@@ -383,12 +383,12 @@ new_tsibble <- function(x, ..., class = NULL) {
 ## Although the "index" arg is possible to automate the detection of time
 ## objects, it would fail when tsibble contain multiple time objects.
 validate_index <- function(data, index) {
-  val_idx <- vapply(data, index_valid, logical(1))
   index <- enquo(index)
   if (quo_is_null(index)) abort("Argument `index` must not be `NULL`.")
 
   names <- names2(data)
   if (quo_is_missing(index)) {
+    val_idx <- vapply(data, index_valid, logical(1))
     if (sum(val_idx, na.rm = TRUE) != 1) {
       abort("Can't determine index and please specify argument `index`.")
     }
@@ -397,13 +397,9 @@ validate_index <- function(data, index) {
     inform(sprintf("Using `%s` as index variable.", chr_index))
   } else {
     chr_index <- vars_pull(names, !!index)
-    idx_pos <- vec_in(names, chr_index)
-    val_lgl <- val_idx[idx_pos]
-    if (is.na(val_lgl)) {
-      NULL
-    } else if (!val_lgl) {
-      cls_idx <- vapply(data, function(x) class(x)[1], character(1))
-      abort(sprintf("Unsupported index type: %s", cls_idx[idx_pos]))
+    # `NA` is for types that are only valid when named
+    if (is_false(index_valid(data[[chr_index]]))) {
+      abort(sprintf("Unsupported index type: %s", class(data[[chr_index]])[1]))
     }
   }
   if (anyNA(data[[chr_index]])) {
