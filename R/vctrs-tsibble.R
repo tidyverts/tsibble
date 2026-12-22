@@ -110,7 +110,8 @@ vec_restore.tbl_ts <- function(x, to, ..., n = NULL) {
 
   res <- build_tsibble(x,
     key = key_vars(to), index = index_var(to), index2 = index2_var(to),
-    ordered = TRUE, validate = FALSE, .drop = key_drop_default(to))
+    ordered = TRUE, interval = is_regular(to), validate = FALSE,
+    .drop = key_drop_default(to))
   attr(attr(res, "index"), "ordered") <- is_index_ordered(res, key_data(res), idx_var)
   res
 }

@@ -161,3 +161,8 @@ test_that("the ordering warning only names columns that exist", {
   x <- tsibble(t = 1:3, k = "a", y = 1:3, key = k, index = t)
   expect_warning(x[3:1, ], "sort by `k`, `t` first", fixed = TRUE)
 })
+
+test_that("vec_slice() keeps an irregular tsibble irregular", {
+  x <- tsibble(t = as.Date("2020-01-01") + 0:3, y = 1:4, index = t, regular = FALSE)
+  expect_false(is_regular(vctrs::vec_slice(x, 1:3)))
+})

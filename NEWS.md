@@ -30,6 +30,7 @@
   and index pairs are repeated. The first five gave an invalid tsibble.
 * The warning for unordered rows no longer suggests an empty column name for a
   tsibble without a key.
+* `vctrs::vec_slice()` keeps an irregular tsibble irregular.
 
 # tsibble 1.2.0
 
