@@ -24,6 +24,10 @@
   (every 10 seconds is 6 per minute, not 10), and for numeric indexes with steps
   other than 1 (every 2 years is 0.5 per year, not 2). `as.ts()` now also gives the
   right times for these numeric indexes.
+* `x[["t"]] <- value`, `x["t"] <- value` and `x[1, "t"] <- value` now give a tibble
+  when they change the key or index, as `x$t <- value` does. `vctrs::vec_c(x, x)`,
+  `vctrs::vec_rbind(x, x)` and `vctrs::vec_slice(x, c(1, 1))` give a tibble when key
+  and index pairs are repeated. The first five gave an invalid tsibble.
 
 # tsibble 1.2.0
 

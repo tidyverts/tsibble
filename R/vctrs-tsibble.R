@@ -102,8 +102,12 @@ vec_restore.tbl_ts <- function(x, to, ..., n = NULL) {
   if (idx_var %in% names(x) && anyNA(x[[idx_var]])) {
     return(as_tibble(x))
   }
-  
-  # assuming no duplicates, minimal check for performance reason
+  # Rows may have been combined or repeated
+  vars <- c(key_vars(to), idx_var)
+  if (vec_duplicate_any(new_data_frame(unclass(x)[vars]))) {
+    return(as_tibble(x))
+  }
+
   res <- build_tsibble(x,
     key = key_vars(to), index = index_var(to), index2 = index2_var(to),
     ordered = TRUE, validate = FALSE, .drop = key_drop_default(to))

@@ -89,3 +89,21 @@
   }
   NextMethod()
 }
+
+#' @export
+`[[<-.tbl_ts` <- function(x, ..., value) {
+  res <- NextMethod()
+  if (is_structure_kept(res, x)) res else as_tibble(res)
+}
+
+#' @export
+`[<-.tbl_ts` <- function(x, i, j, ..., value) {
+  res <- NextMethod()
+  if (is_structure_kept(res, x)) res else as_tibble(res)
+}
+
+# Check that the key and index columns are the same as in the original tsibble
+is_structure_kept <- function(data, template) {
+  vars <- c(key_vars(template), index_var(template), index2_var(template))
+  identical(unclass(data)[vars], unclass(template)[vars])
+}

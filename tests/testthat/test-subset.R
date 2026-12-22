@@ -123,3 +123,34 @@ test_that("is_ordered() reflects the rows of every key after subsetting", {
   expect_true(is_ordered(vctrs::vec_slice(x, c(1, 3, 5))))
   expect_true(is_ordered(arrange(x, t)))
 })
+
+test_that("base assignment to the key or index gives a tibble", {
+  x <- tsibble(
+    t = rep(as.Date("2020-01-01") + 0:3, 2), k = rep(c("a", "b"), each = 4),
+    y = 1:8, key = k, index = t)
+  day <- as.Date("2020-01-02")
+  expect_tibble <- function(x) expect_identical(class(x), class(tibble()))
+
+  res <- x; res[["t"]] <- day; expect_tibble(res)
+  res <- x; res["t"] <- day; expect_tibble(res)
+  res <- x; res[1, "t"] <- day; expect_tibble(res)
+  res <- x; res[, "t"] <- day; expect_tibble(res)
+  res <- x; res[["k"]] <- "a"; expect_tibble(res)
+  res <- x; res[["t"]] <- NULL; expect_tibble(res)
+  res <- x; res[9, ] <- x[1, ]; expect_tibble(res)
+
+  res <- x; res[["y"]] <- 8:1; expect_identical(res, dplyr::mutate(x, y = 8:1))
+  res <- x; res["y"] <- 8:1; expect_identical(res, dplyr::mutate(x, y = 8:1))
+  res <- x; res[1, "y"] <- 9L; expect_s3_class(res, "tbl_ts")
+  res <- x; res["z"] <- 1; expect_s3_class(res, "tbl_ts")
+  res <- x; res[x$y > 4, "y"] <- 0L; expect_s3_class(res, "tbl_ts")
+})
+
+test_that("vctrs functions that repeat key and index pairs give a tibble", {
+  x <- tsibble(t = as.Date("2020-01-01") + 0:3, y = 1:4, index = t)
+  expect_identical(vctrs::vec_c(x, x), vctrs::vec_rbind(as_tibble(x), as_tibble(x)))
+  expect_false(is_tsibble(vctrs::vec_rbind(x, x)))
+  expect_false(is_tsibble(vctrs::vec_slice(x, c(1, 1))))
+  expect_s3_class(vctrs::vec_rbind(x[1:2, ], x[3:4, ]), "tbl_ts")
+  expect_error(dplyr::bind_rows(x, x), "not a valid tsibble")
+})
