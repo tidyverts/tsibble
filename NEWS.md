@@ -1,6 +1,6 @@
 # tsibble (development version)
 
-* Fixed `format.yearmonth()` incorrectly offseting years for non-week formats (e.g. `format = "%Y %b"`)
+* Fixed `format.yearmonth()` incorrectly offsetting years for non-week formats (e.g. `format = "%Y %b"`)
 * Fixed `as.ts()` failing for weekly (`yearweek`) tsibbles with recent versions of lubridate.
 * Fixed `interval_pull()` for `POSIXct` indices spaced by whole days, which
   dropped the day component and made `as_tsibble()` fail with "Can't obtain
