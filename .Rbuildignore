@@ -21,3 +21,4 @@ vignettes/press.Rmd
 ^\.github/workflows/pkgdown\.yaml$
 ^CRAN-SUBMISSION$
 ^hex$
+^_dev$
