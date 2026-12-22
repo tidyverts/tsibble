@@ -218,3 +218,15 @@ test_that("issue #323: scan_gaps/has_gaps with column named `int`", {
 
   expect_s3_class(tsibble::scan_gaps(x_bug), "tbl_ts")
 })
+test_that("count_gaps() counts gaps outside the times of the data", {
+  tsbl <- tsibble(
+    date = as.Date("2020-01-01") + c(0, 1, 3, 1, 2),
+    id = c("a", "a", "a", "b", "b"), index = date, key = id
+  )
+  end <- count_gaps(tsbl, .end = as.Date("2020-01-06"))
+  expect_equal(end$.to, as.Date(c("2020-01-03", "2020-01-06", "2020-01-06")))
+  expect_equal(end$.n, c(1, 2, 3))
+  start <- count_gaps(tsbl, .start = as.Date("2019-12-25"))
+  expect_equal(start$.n, c(7, 1, 8))
+  expect_equal(sum(start$.n), nrow(scan_gaps(tsbl, .start = as.Date("2019-12-25"))))
+})

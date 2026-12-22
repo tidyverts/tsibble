@@ -33,6 +33,8 @@
 * `vctrs::vec_slice()` keeps an irregular tsibble irregular.
 * `as_tsibble()` with a named `index` no longer checks the other columns, which gave
   an error if one of them was `yearmon` or `yearqtr`.
+* Fixed `count_gaps()` with `.start` or `.end` outside the times of the data. It left out
+  gaps or gave an error, while `scan_gaps()` and `fill_gaps()` were right.
 
 # tsibble 1.2.0
 

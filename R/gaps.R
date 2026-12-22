@@ -230,7 +230,9 @@ count_gaps <- function(.data, .full = FALSE, .name = c(".from", ".to", ".n"),
     return(out)
   }
 
-  idx_full <- seq_generator(.data[[as_string(idx)]], int)
+  # Gaps from `.start` and `.end` can be outside the times of the data
+  idx_full <- seq_generator(
+    vec_c(.data[[as_string(idx)]], gap_data[[as_string(idx)]]), int)
   grped_tbl <- new_grouped_df(gap_data, groups = key_data(gap_data))
   lst_out <- reframe(grped_tbl,
     !!".gaps" := tbl_gaps(!!idx, idx_full, .name = .name))
