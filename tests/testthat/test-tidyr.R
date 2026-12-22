@@ -184,6 +184,6 @@ test_that("unnest() with nested tsibbles #296", {
   expect_equal(index_var(result_multi_ts), "i")
 })
 test_that("unnest_tsibble() needs a recent tidyr", {
-  local_mocked_bindings(is_installed = function(...) FALSE)
+  local_mocked_bindings(is_installed = function(...) FALSE, .package = "tsibble")
   expect_error(unnest_tsibble(tibble(x = 1), x), "Package 'tidyr' .* required")
 })
