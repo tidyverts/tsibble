@@ -1,36 +1,9 @@
-#' Return measured variables
+#' Return key variables
 #'
 #' @details
-#' `measures()` returns a list of symbols; `measured_vars()` gives a character vector.
+#' `key()` returns a list of symbols; `key_vars()` gives a character vector.
 #'
 #' When used inside tidyverse functions like [dplyr::select()], [dplyr::relocate()],
-#' or other tidyselect-compatible functions, `measured_vars()` acts as a selection
-#' helper that automatically selects all measured variables (non-key, non-index
-#' columns) from the tsibble.
-#'
-#' @param x A `tbl_ts`.
-#'
-#' @rdname measured-vars
-#' @examples
-#' measures(pedestrian)
-#' measures(tourism)
-#'
-#' measured_vars(pedestrian)
-#' measured_vars(tourism)
-#'
-#' # Use as a tidyselect helper to select only measured variables
-#' library(dplyr)
-#' tourism %>% select(measured_vars())
-#'
-#' # Combine with key and index selectors
-#' tourism %>% select(measured_vars(), key_vars(), index_var())
-#'
-#' # Use with other tidyselect functions
-#' pedestrian %>% select(measured_vars(), where(is.numeric))
-#' @export
-measures <- function(x) {
-  UseMethod("measures")
-}
 #' or other tidyselect-compatible functions, `key_vars()` acts as a selection
 #' helper that automatically selects all key columns from the tsibble.
 #'
@@ -184,8 +157,11 @@ is_key_dropped <- function(x) {
 #' measured_vars(pedestrian)
 #' measured_vars(tourism)
 #'
-#' # Use as a tidyselect helper to select measured variables
+#' # Use as a tidyselect helper to select only measured variables
 #' library(dplyr)
+#' tourism %>% select(measured_vars())
+#'
+#' # Combine with key and index selectors
 #' tourism %>% select(measured_vars(), key_vars(), index_var())
 #'
 #' # Use with other tidyselect functions

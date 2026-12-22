@@ -3,8 +3,7 @@
 \name{key}
 \alias{key}
 \alias{key_vars}
-\title{or other tidyselect-compatible functions, \code{key_vars()} acts as a selection
-helper that automatically selects all key columns from the tsibble.}
+\title{Return key variables}
 \usage{
 key(x)
 
@@ -14,6 +13,12 @@ key_vars(x)
 \item{x}{A tsibble.}
 }
 \description{
+Return key variables
+}
+\details{
+\code{key()} returns a list of symbols; \code{key_vars()} gives a character vector.
+
+When used inside tidyverse functions like \code{\link[dplyr:select]{dplyr::select()}}, \code{\link[dplyr:relocate]{dplyr::relocate()}},
 or other tidyselect-compatible functions, \code{key_vars()} acts as a selection
 helper that automatically selects all key columns from the tsibble.
 }
