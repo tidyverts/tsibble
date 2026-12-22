@@ -119,7 +119,7 @@ time_ts.yearquarter <- function(x, ...) {
 
 #' @export
 time_ts.numeric <- function(x, ...) {
-  ts(x, start = min0(x), frequency = 1)
+  ts(x, start = min0(x), frequency = guess_frequency(x))
 }
 
 #' @export
@@ -173,16 +173,16 @@ guess_frequency <- function(x) {
 
 #' @export
 guess_frequency.numeric <- function(x) {
-  if (has_length(x, 1)) {
+  if (vec_unique_count(x) == 1) {
     1
   } else {
-    gcd_interval(x)
+    1 / gcd_interval(x)
   }
 }
 
 #' @export
 guess_frequency.yearweek <- function(x) {
-  if (has_length(x, 1)) {
+  if (vec_unique_count(x) == 1) {
     52.18
   } else {
     round(365.25 / 7 / interval_pull(x)$week, 2)
@@ -191,7 +191,7 @@ guess_frequency.yearweek <- function(x) {
 
 #' @export
 guess_frequency.yearmonth <- function(x) {
-  if (has_length(x, 1)) {
+  if (vec_unique_count(x) == 1) {
     12
   } else {
     12 / interval_pull(x)$month
@@ -203,7 +203,7 @@ guess_frequency.yearmon <- guess_frequency.yearmonth
 
 #' @export
 guess_frequency.yearquarter <- function(x) {
-  if (has_length(x, 1)) {
+  if (vec_unique_count(x) == 1) {
     4
   } else {
     4 / interval_pull(x)$quarter
@@ -215,7 +215,7 @@ guess_frequency.yearqtr <- guess_frequency.yearquarter
 
 #' @export
 guess_frequency.Date <- function(x) {
-  if (has_length(x, 1)) {
+  if (vec_unique_count(x) == 1) {
     7
   } else {
     7 / interval_pull(x)$day
@@ -224,16 +224,15 @@ guess_frequency.Date <- function(x) {
 
 #' @export
 guess_frequency.POSIXt <- function(x) {
-  int <- interval_pull(x)
-  number <- int$hour + int$minute / 60 + int$second / 3600
-  if (has_length(x, 1)) {
-    1
-  } else if (number > 1 / 60) {
-    24 / number
-  } else if (number > 1 / 3600 && number <= 1 / 60) {
-    3600 * number
+  if (vec_unique_count(x) == 1) return(1)
+  seconds <- default_time_units(interval_pull(x))
+  # Below a minute it's per minute, one minute is per hour, and above is per day
+  if (seconds < 60) {
+    60 / seconds
+  } else if (seconds == 60) {
+    60
   } else {
-    3600 * 60 * number
+    86400 / seconds
   }
 }
 

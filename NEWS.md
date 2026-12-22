@@ -20,6 +20,10 @@
 * `is_ordered()` is now `FALSE` after `x[4:1, ]` and `vctrs::vec_slice(x, 4:1)`, and
   when any key is out of order. Previously only the first key was checked.
   `x[i, ]` gives the same warning as `slice()`.
+* Fixed `guess_frequency()` and `frequency()` for data more often than every minute
+  (every 10 seconds is 6 per minute, not 10), and for numeric indexes with steps
+  other than 1 (every 2 years is 0.5 per year, not 2). `as.ts()` now also gives the
+  right times for these numeric indexes.
 
 # tsibble 1.2.0
 

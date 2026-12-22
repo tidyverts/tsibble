@@ -204,3 +204,28 @@ test_that("a one-column matrix ts round trips via as_tsibble() #282", {
     as_tsibble(ts(1:12, start = 2000, frequency = 12))
   )
 })
+
+test_that("guess_frequency() is the number of observations in a period", {
+  time <- as.POSIXct("2020-01-01", tz = "UTC")
+  expect_equal(guess_frequency(time + 10 * 0:9), 6)
+  expect_equal(guess_frequency(time + 0.5 * 0:9), 120)
+  expect_equal(guess_frequency(time + 0:9), 60)
+  expect_equal(guess_frequency(time + 60 * 0:9), 60)
+  expect_equal(guess_frequency(time + 300 * 0:9), 288)
+  expect_equal(guess_frequency(time + 3600 * 0:9), 24)
+  expect_equal(guess_frequency(seq(2000, 2010, by = 2)), 0.5)
+  expect_equal(guess_frequency(2000:2010), 1)
+})
+
+test_that("as.ts() keeps the times of data every two years", {
+  x <- tsibble(year = seq(2000, 2010, by = 2), y = 1:6, index = year)
+  expect_equal(as.ts(x), ts(1:6, start = 2000, frequency = 0.5))
+  expect_equal(as.numeric(time(as.ts(x))), x$year)
+})
+
+test_that("guess_frequency() for several keys observed once", {
+  expect_equal(guess_frequency(c(2000, 2000)), 1)
+  expect_equal(guess_frequency(rep(as.Date("2017-01-01"), 2)), 7)
+  expect_equal(guess_frequency(rep(yearmonth(as.Date("2017-01-01")), 2)), 12)
+  expect_equal(guess_frequency(rep(as.POSIXct("2020-01-01", tz = "UTC"), 2)), 1)
+})
