@@ -214,7 +214,7 @@ count.tbl_ts <- function(x, ..., wt = NULL, sort = FALSE, name = NULL) {
 dplyr_row_slice.tbl_ts <- function(data, i, ..., preserve = FALSE) {
   tbl <- as_tibble(data)
   loc_df <- summarise(tbl, !!".loc" := list2(.env$i))
-  ascending <- all(map_lgl(loc_df[[".loc"]], validate_order))
+  ascending <- all(map_lgl(loc_df[[".loc"]], validate_order)) && is_ordered(data)
   res <- dplyr_row_slice(tbl, i, ..., preserve = preserve)
   if (preserve) {
     update_meta2(res, data, ordered = ascending, interval = interval(data))

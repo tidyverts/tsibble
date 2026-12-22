@@ -97,3 +97,29 @@ test_that("`$<-.tbl_ts", {
   expect_equal({tsbl$value2 <- 0; NCOL(tsbl)}, 5)
   expect_s3_class({tsbl$date <- 0; tsbl}, "tbl_df")
 })
+
+test_that("is_ordered() reflects the rows of every key after subsetting", {
+  x <- tsibble(
+    t = rep(as.Date("2020-01-01") + 0:3, 2), k = rep(c("a", "b"), each = 4),
+    y = 1:8, key = k, index = t)
+  ordering <- "temporal ordering"
+  expect_warning(res <- x[4:1, ], ordering)
+  expect_false(is_ordered(res))
+  expect_warning(res <- x[c(1:4, 8:5), ], ordering)
+  expect_false(is_ordered(res))
+  expect_warning(res <- slice(x, c(1:4, 8:5)), ordering)
+  expect_false(is_ordered(res))
+  expect_warning(res <- filter(res, y > 2), ordering)
+  expect_false(is_ordered(res))
+  expect_warning(res <- arrange(x, k, dplyr::if_else(k == "b", -y, y)), ordering)
+  expect_false(is_ordered(res))
+
+  expect_false(is_ordered(vctrs::vec_slice(x, 4:1)))
+  expect_false(is_ordered(vctrs::vec_slice(x, c(1:4, 8:5))))
+
+  expect_true(is_ordered(x[c(5:8, 1:4), ]))
+  expect_true(is_ordered(x[-1, ]))
+  expect_true(is_ordered(x[x$y > 2, ]))
+  expect_true(is_ordered(vctrs::vec_slice(x, c(1, 3, 5))))
+  expect_true(is_ordered(arrange(x, t)))
+})

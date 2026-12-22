@@ -424,13 +424,20 @@ validate_order <- function(x) {
   }
 }
 
+# Check that the index doesn't go backwards within any key
+is_index_ordered <- function(data, key_data, index) {
+  rows <- key_data[[".rows"]]
+  loc <- unlist(rows)
+  n <- length(loc)
+  if (n < 2) return(TRUE)
+  same_key <- vec_rep_each(seq_along(rows), lengths(rows))
+  same_key <- same_key[-1] == same_key[-n]
+  x <- vec_slice(data[[index]], loc)
+  all(vec_compare(vec_slice(x, -1), vec_slice(x, -n))[same_key] >= 0)
+}
+
 validate_index_order <- function(data, key_data, index) {
-  indices <- data[[index]]
-  validate_order_lst <- function(x, .rows) {
-    validate_order(x[.rows[[1]]])
-  }
-  ordered <- summarise(key_data,
-    ".rows" := any(validate_order_lst(indices, .rows)))[[".rows"]]
+  ordered <- is_index_ordered(data, key_data, index)
   if (!ordered) {
     idx_txt <- backticks(index)
     key_txt <- backticks(head(names(key_data), -1L))

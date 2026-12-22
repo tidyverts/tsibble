@@ -17,6 +17,9 @@
   change, not the stored dates.
 * Fixed the check for an installed tidyr in `unnest_tsibble()`.
 * Fixed the error for removing the index with `mutate()`, which did not name the column.
+* `is_ordered()` is now `FALSE` after `x[4:1, ]` and `vctrs::vec_slice(x, 4:1)`, and
+  when any key is out of order. Previously only the first key was checked.
+  `x[i, ]` gives the same warning as `slice()`.
 
 # tsibble 1.2.0
 

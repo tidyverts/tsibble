@@ -103,10 +103,12 @@ vec_restore.tbl_ts <- function(x, to, ..., n = NULL) {
     return(as_tibble(x))
   }
   
-  # assuming `i` in order and no duplicates, minimal check for performance reason
-  build_tsibble(x,
+  # assuming no duplicates, minimal check for performance reason
+  res <- build_tsibble(x,
     key = key_vars(to), index = index_var(to), index2 = index2_var(to),
     ordered = TRUE, validate = FALSE, .drop = key_drop_default(to))
+  attr(attr(res, "index"), "ordered") <- is_index_ordered(res, key_data(res), idx_var)
+  res
 }
 
 #' @export
