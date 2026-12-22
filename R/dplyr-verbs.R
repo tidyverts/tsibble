@@ -232,8 +232,8 @@ dplyr_col_modify.tbl_ts <- function(data, cols) {
   idx_chr <- index_var(data)
   if (is_false(idx_chr %in% names(res))) { # index has been removed
     abort(c(
-      "Column `%s` (index) can't be removed for a tsibble.",
-      i = sprintf("Do you need `as_tibble()` to work with data frame?"), idx_chr))
+      sprintf("Column `%s` (index) can't be removed for a tsibble.", idx_chr),
+      i = "Do you need `as_tibble()` to work with data frame?"))
   }
 
   vec_names <- names(cols)

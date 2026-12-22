@@ -372,3 +372,7 @@ test_that("filter() with `i` name in data #317", {
   ) %>%
     filter(k == 'a')
 })
+
+test_that("mutate() names the index that can't be removed", {
+  expect_error(mutate(tourism, Quarter = NULL), "Column `Quarter` (index)", fixed = TRUE)
+})

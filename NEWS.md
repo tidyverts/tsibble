@@ -16,6 +16,7 @@
   `1995 W01` for `yearweek(as.Date("1995-01-01"), week_start = 7)`. Only labels
   change, not the stored dates.
 * Fixed the check for an installed tidyr in `unnest_tsibble()`.
+* Fixed the error for removing the index with `mutate()`, which did not name the column.
 
 # tsibble 1.2.0
 
