@@ -296,9 +296,11 @@ format.yearweek <- function(x, format = "%G W%V", ...) {
   wk_start <- week_start(x)
   x <- as_date(x)
   wk <- extract_week(x, week_start = wk_start)
-  shift_year <- period(1, units = "year")
   wk_chr <- formatC(wk, width = 2, flag = "0")
   wk_sub <- map_chr(wk_chr, function(.x) gsub("%V", .x, x = format))
+  # The year of a week is the year of its fourth day
+  wk_sub <- map2_chr(wk_sub, format.Date(x + 3, "%Y"), function(.x, .y) gsub("%G", .y, x = .x))
+  wk_sub <- map2_chr(wk_sub, format.Date(x + 3, "%y"), function(.x, .y) gsub("%g", .y, x = .x))
   wk_sub[is.na(wk_sub)] <- "-"
   format.Date(x, format = wk_sub)
 }

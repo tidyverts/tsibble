@@ -147,3 +147,27 @@ test_that("yearweek() set operations", {
     yearweek("2020 W1", week_start = 2)
   ))
 })
+
+test_that("format() gives the year of the week's fourth day for any `week_start`", {
+  expect_equal(format(yearweek(as.Date("1995-01-01"), week_start = 7)), "1995 W01")
+  expect_equal(
+    format(yearweek(as.Date("1995-01-01"), week_start = 7), "%g-%V"), "95-01")
+  expect_equal(
+    format(yearweek(as.Date(c("1995-01-01", NA)), week_start = 7)), c("1995 W01", NA))
+
+  dates <- seq(as.Date("1995-01-01"), as.Date("2030-12-31"), by = 1)
+  dates <- dates[format(dates, "%m") %in% c("01", "12")]
+  for (start in 1:7) {
+    x <- unique(yearweek(dates, week_start = start))
+    expect_equal(substr(format(x), 1, 4), format(as.Date(x) + 3, "%Y"))
+    expect_equal(anyDuplicated(format(x)), 0)
+  }
+})
+
+test_that("yearweek labels parse back to the same week for any `week_start`", {
+  dates <- as.Date(sprintf("%d-%s", rep(1995:2030, each = 2), c("01-01", "12-31")))
+  for (start in 1:7) {
+    x <- yearweek(dates, week_start = start)
+    expect_equal(yearweek(format(x), week_start = start), x)
+  }
+})
