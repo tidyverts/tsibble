@@ -154,3 +154,10 @@ test_that("vctrs functions that repeat key and index pairs give a tibble", {
   expect_s3_class(vctrs::vec_rbind(x[1:2, ], x[3:4, ]), "tbl_ts")
   expect_error(dplyr::bind_rows(x, x), "not a valid tsibble")
 })
+
+test_that("the ordering warning only names columns that exist", {
+  x <- tsibble(t = 1:3, y = 1:3, index = t)
+  expect_warning(x[3:1, ], "sort by `t` first", fixed = TRUE)
+  x <- tsibble(t = 1:3, k = "a", y = 1:3, key = k, index = t)
+  expect_warning(x[3:1, ], "sort by `k`, `t` first", fixed = TRUE)
+})

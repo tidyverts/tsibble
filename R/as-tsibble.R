@@ -440,10 +440,10 @@ validate_index_order <- function(data, key_data, index) {
   ordered <- is_index_ordered(data, key_data, index)
   if (!ordered) {
     idx_txt <- backticks(index)
-    key_txt <- backticks(head(names(key_data), -1L))
+    key_txt <- map_chr(head(names(key_data), -1L), backticks)
     warn(c(
       "Current temporal ordering may yield unexpected results.",
-      i = sprintf("Suggest to sort by %s first.", comma(c(key_txt, idx_txt), sep = ""))
+      i = sprintf("Suggest to sort by %s first.", comma(c(key_txt, idx_txt)))
     ))
   }
   ordered

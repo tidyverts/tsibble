@@ -28,6 +28,8 @@
   when they change the key or index, as `x$t <- value` does. `vctrs::vec_c(x, x)`,
   `vctrs::vec_rbind(x, x)` and `vctrs::vec_slice(x, c(1, 1))` give a tibble when key
   and index pairs are repeated. The first five gave an invalid tsibble.
+* The warning for unordered rows no longer suggests an empty column name for a
+  tsibble without a key.
 
 # tsibble 1.2.0
 
