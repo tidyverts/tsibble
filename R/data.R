@@ -26,10 +26,10 @@
 
 #' Australian domestic overnight trips
 #'
-#' A dataset containing the quarterly overnight trips from 1998 Q1 to 2016 Q4
+#' A dataset containing the quarterly overnight trips from 1998 Q1 to 2017 Q4
 #' across Australia.
 #'
-#' @format A tsibble with 23,408 rows and 5 variables:
+#' @format A tsibble with 24,320 rows and 5 variables:
 #' * **Quarter**: Year quarter (index)
 #' * **Region**: The tourism regions are formed through the aggregation of
 #' Statistical Local Areas (SLAs) which are defined by the various State and
@@ -38,9 +38,9 @@
 #' * **State**: States and territories of Australia
 #' * **Purpose**: Stopover purpose of visit:
 #'   - "Holiday"
-#'   - "Visiting friends and relatives"
+#'   - "Visiting": Visiting friends and relatives
 #'   - "Business"
-#'   - "Other reason"
+#'   - "Other": Other reason
 #' * **Trips**: Overnight trips in thousands
 #' @references [Tourism Research Australia](https://www.tra.gov.au)
 #' @docType data

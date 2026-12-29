@@ -5,7 +5,7 @@
 \alias{tourism}
 \title{Australian domestic overnight trips}
 \format{
-A tsibble with 23,408 rows and 5 variables:
+A tsibble with 24,320 rows and 5 variables:
 \itemize{
 \item \strong{Quarter}: Year quarter (index)
 \item \strong{Region}: The tourism regions are formed through the aggregation of
@@ -16,9 +16,9 @@ needs
 \item \strong{Purpose}: Stopover purpose of visit:
 \itemize{
 \item "Holiday"
-\item "Visiting friends and relatives"
+\item "Visiting": Visiting friends and relatives
 \item "Business"
-\item "Other reason"
+\item "Other": Other reason
 }
 \item \strong{Trips}: Overnight trips in thousands
 }
@@ -27,7 +27,7 @@ needs
 tourism
 }
 \description{
-A dataset containing the quarterly overnight trips from 1998 Q1 to 2016 Q4
+A dataset containing the quarterly overnight trips from 1998 Q1 to 2017 Q4
 across Australia.
 }
 \examples{

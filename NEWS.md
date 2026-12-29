@@ -35,6 +35,8 @@
   an error if one of them was `yearmon` or `yearqtr`.
 * Fixed `count_gaps()` with `.start` or `.end` outside the times of the data. It left out
   gaps or gave an error, while `scan_gaps()` and `fill_gaps()` were right.
+* Fixed the end date, number of rows and `Purpose` values in the help for `tourism`,
+  which includes 2017. (#331)
 
 # tsibble 1.2.0
 
