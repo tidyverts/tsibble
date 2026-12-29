@@ -3,12 +3,12 @@
 #' A dataset containing the hourly pedestrian counts from 2015-01-01 to
 #' 2016-12-31 at 4 sensors in the city of Melbourne.
 #'
-#' @format A tsibble with 66,071 rows and 5 variables:
+#' @format A tsibble with 66,037 rows and 5 variables:
 #' * **Sensor**: Sensor names (key)
 #' * **Date_Time**: Date time when the pedestrian counts are recorded (index)
 #' * **Date**: Date when the pedestrian counts are recorded
 #' * **Time**: Hour associated with Date_Time
-#' * **Counts**: Hourly pedestrian counts
+#' * **Count**: Hourly pedestrian counts
 #' @docType data
 #' @name pedestrian
 #' @usage pedestrian

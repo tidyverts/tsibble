@@ -37,6 +37,7 @@
   gaps or gave an error, while `scan_gaps()` and `fill_gaps()` were right.
 * Fixed the end date, number of rows and `Purpose` values in the help for `tourism`,
   which includes 2017. (#331)
+* Fixed the number of rows and the name of the `Count` column in the help for `pedestrian`.
 
 # tsibble 1.2.0
 
