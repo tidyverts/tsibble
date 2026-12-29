@@ -1,8 +1,6 @@
-# or other tidyselect-compatible functions, `key_vars()` acts as a selection helper that automatically selects all key columns from the tsibble.
+# Return key variables
 
-or other tidyselect-compatible functions, `key_vars()` acts as a
-selection helper that automatically selects all key columns from the
-tsibble.
+Return key variables
 
 ## Usage
 
@@ -17,6 +15,18 @@ key_vars(x)
 - x:
 
   A tsibble.
+
+## Details
+
+`key()` returns a list of symbols; `key_vars()` gives a character
+vector.
+
+When used inside tidyverse functions like
+[`dplyr::select()`](https://dplyr.tidyverse.org/reference/select.html),
+[`dplyr::relocate()`](https://dplyr.tidyverse.org/reference/relocate.html),
+or other tidyselect-compatible functions, `key_vars()` acts as a
+selection helper that automatically selects all key columns from the
+tsibble.
 
 ## Examples
 

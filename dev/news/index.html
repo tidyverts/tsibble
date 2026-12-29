@@ -45,11 +45,27 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="tsibble-development-version">tsibble (development version)<a class="anchor" aria-label="anchor" href="#tsibble-development-version"></a></h2>
-<ul><li>Fixed <code>format.yearmonth()</code> incorrectly offseting years for non-week formats (e.g. <code>format = "%Y %b"</code>)</li>
+<ul><li>Fixed <code>format.yearmonth()</code> incorrectly offsetting years for non-week formats (e.g. <code>format = "%Y %b"</code>)</li>
 <li>Fixed <code><a href="https://rdrr.io/r/stats/ts.html" class="external-link">as.ts()</a></code> failing for weekly (<code>yearweek</code>) tsibbles with recent versions of lubridate.</li>
 <li>Fixed <code><a href="../reference/interval-pull.html">interval_pull()</a></code> for <code>POSIXct</code> indices spaced by whole days, which dropped the day component and made <code><a href="../reference/as-tsibble.html">as_tsibble()</a></code> fail with “Can’t obtain the interval due to the mismatched index class”. Such intervals are now reported in hours (e.g. <code>[24h]</code>). (<a href="https://github.com/tidyverts/tsibble/issues/286" class="external-link">#286</a>)</li>
 <li>
 <code><a href="../reference/as.ts.tbl_ts.html">as.ts.tbl_ts()</a></code> gains a <code>drop</code> argument. <code>drop = FALSE</code> returns a single series as a one-column matrix <code>ts</code> named by its key value (or by the measured variable when there is no key), rather than a vector <code>ts</code>. Conversely, <code><a href="../reference/as-tsibble.html">as_tsibble()</a></code> now treats a one-column matrix <code>ts</code> with a column name like an <code>mts</code>, keeping that name as the key. (<a href="https://github.com/tidyverts/tsibble/issues/282" class="external-link">#282</a>)</li>
+<li>Fixed the year in <code><a href="../reference/year-week.html">yearweek()</a></code> labels when <code>week_start</code> is not 1. The first or last week of a year could be given the wrong year, such as <code>1994 W01</code> instead of <code>1995 W01</code> for <code>yearweek(as.Date("1995-01-01"), week_start = 7)</code>. Only labels change, not the stored dates.</li>
+<li>Fixed the check for an installed tidyr in <code><a href="../reference/unnest_tsibble.html">unnest_tsibble()</a></code>.</li>
+<li>Fixed the error for removing the index with <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code>, which did not name the column.</li>
+<li>
+<code><a href="../reference/regular.html">is_ordered()</a></code> is now <code>FALSE</code> after <code>x[4:1, ]</code> and <code>vctrs::vec_slice(x, 4:1)</code>, and when any key is out of order. Previously only the first key was checked. <code>x[i, ]</code> gives the same warning as <code><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice()</a></code>.</li>
+<li>Fixed <code><a href="../reference/guess_frequency.html">guess_frequency()</a></code> and <code><a href="https://rdrr.io/r/stats/time.html" class="external-link">frequency()</a></code> for data more often than every minute (every 10 seconds is 6 per minute, not 10), and for numeric indexes with steps other than 1 (every 2 years is 0.5 per year, not 2). <code><a href="https://rdrr.io/r/stats/ts.html" class="external-link">as.ts()</a></code> now also gives the right times for these numeric indexes.</li>
+<li>
+<code>x[["t"]] &lt;- value</code>, <code>x["t"] &lt;- value</code> and <code>x[1, "t"] &lt;- value</code> now give a tibble when they change the key or index, as <code>x$t &lt;- value</code> does. <code>vctrs::vec_c(x, x)</code>, <code>vctrs::vec_rbind(x, x)</code> and <code>vctrs::vec_slice(x, c(1, 1))</code> give a tibble when key and index pairs are repeated. The first five gave an invalid tsibble.</li>
+<li>The warning for unordered rows no longer suggests an empty column name for a tsibble without a key.</li>
+<li>
+<code><a href="https://vctrs.r-lib.org/reference/vec_slice.html" class="external-link">vctrs::vec_slice()</a></code> keeps an irregular tsibble irregular.</li>
+<li>
+<code><a href="../reference/as-tsibble.html">as_tsibble()</a></code> with a named <code>index</code> no longer checks the other columns, which gave an error if one of them was <code>yearmon</code> or <code>yearqtr</code>.</li>
+<li>Fixed <code><a href="../reference/count_gaps.html">count_gaps()</a></code> with <code>.start</code> or <code>.end</code> outside the times of the data. It left out gaps or gave an error, while <code><a href="../reference/scan_gaps.html">scan_gaps()</a></code> and <code><a href="../reference/fill_gaps.html">fill_gaps()</a></code> were right.</li>
+<li>Fixed the end date, number of rows and <code>Purpose</code> values in the help for <code>tourism</code>, which includes 2017. (<a href="https://github.com/tidyverts/tsibble/issues/331" class="external-link">#331</a>)</li>
+<li>Fixed the number of rows and the name of the <code>Count</code> column in the help for <code>pedestrian</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="tsibble-120">tsibble 1.2.0<a class="anchor" aria-label="anchor" href="#tsibble-120"></a></h2><p class="text-muted">CRAN release: 2026-02-09</p>

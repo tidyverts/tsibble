@@ -62,13 +62,13 @@ library(dplyr, warn.conflicts = FALSE)
 tsbl <- tsibble(year = 2000:2005, value = (0:5)^2, index = year)
 scrambled <- tsbl %>% slice(sample(nrow(tsbl)))
 #> Warning: Current temporal ordering may yield unexpected results.
-#> ℹ Suggest to sort by ``, `year` first.
+#> ℹ Suggest to sort by `year` first.
 
 wrong <- mutate(scrambled, diff = difference(value))
 #> Warning: Current temporal ordering may yield unexpected results.
-#> ℹ Suggest to sort by ``, `year` first.
+#> ℹ Suggest to sort by `year` first.
 #> Warning: Current temporal ordering may yield unexpected results.
-#> ℹ Suggest to sort by ``, `year` first.
+#> ℹ Suggest to sort by `year` first.
 arrange(wrong, year)
 #> # A tsibble: 6 x 3 [1Y]
 #>    year value  diff
@@ -82,9 +82,9 @@ arrange(wrong, year)
 
 right <- mutate(scrambled, diff = difference(value, order_by = year))
 #> Warning: Current temporal ordering may yield unexpected results.
-#> ℹ Suggest to sort by ``, `year` first.
+#> ℹ Suggest to sort by `year` first.
 #> Warning: Current temporal ordering may yield unexpected results.
-#> ℹ Suggest to sort by ``, `year` first.
+#> ℹ Suggest to sort by `year` first.
 arrange(right, year)
 #> # A tsibble: 6 x 3 [1Y]
 #>    year value  diff

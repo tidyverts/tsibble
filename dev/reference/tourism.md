@@ -1,6 +1,6 @@
 # Australian domestic overnight trips
 
-A dataset containing the quarterly overnight trips from 1998 Q1 to 2016
+A dataset containing the quarterly overnight trips from 1998 Q1 to 2017
 Q4 across Australia.
 
 ## Usage
@@ -11,7 +11,7 @@ tourism
 
 ## Format
 
-A tsibble with 23,408 rows and 5 variables:
+A tsibble with 24,320 rows and 5 variables:
 
 - **Quarter**: Year quarter (index)
 
@@ -26,11 +26,11 @@ A tsibble with 23,408 rows and 5 variables:
 
   - "Holiday"
 
-  - "Visiting friends and relatives"
+  - "Visiting": Visiting friends and relatives
 
   - "Business"
 
-  - "Other reason"
+  - "Other": Other reason
 
 - **Trips**: Overnight trips in thousands
 

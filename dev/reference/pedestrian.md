@@ -11,7 +11,7 @@ pedestrian
 
 ## Format
 
-A tsibble with 66,071 rows and 5 variables:
+A tsibble with 66,037 rows and 5 variables:
 
 - **Sensor**: Sensor names (key)
 
@@ -22,7 +22,7 @@ A tsibble with 66,071 rows and 5 variables:
 
 - **Time**: Hour associated with Date_Time
 
-- **Counts**: Hourly pedestrian counts
+- **Count**: Hourly pedestrian counts
 
 ## Examples
 

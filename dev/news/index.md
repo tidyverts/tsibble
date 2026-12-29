@@ -2,7 +2,7 @@
 
 ## tsibble (development version)
 
-- Fixed `format.yearmonth()` incorrectly offseting years for non-week
+- Fixed `format.yearmonth()` incorrectly offsetting years for non-week
   formats (e.g. `format = "%Y %b"`)
 - Fixed [`as.ts()`](https://rdrr.io/r/stats/ts.html) failing for weekly
   (`yearweek`) tsibbles with recent versions of lubridate.
@@ -22,6 +22,54 @@
   now treats a one-column matrix `ts` with a column name like an `mts`,
   keeping that name as the key.
   ([\#282](https://github.com/tidyverts/tsibble/issues/282))
+- Fixed the year in
+  [`yearweek()`](https://tsibble.tidyverts.org/dev/reference/year-week.md)
+  labels when `week_start` is not 1. The first or last week of a year
+  could be given the wrong year, such as `1994 W01` instead of
+  `1995 W01` for `yearweek(as.Date("1995-01-01"), week_start = 7)`. Only
+  labels change, not the stored dates.
+- Fixed the check for an installed tidyr in
+  [`unnest_tsibble()`](https://tsibble.tidyverts.org/dev/reference/unnest_tsibble.md).
+- Fixed the error for removing the index with
+  [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html), which
+  did not name the column.
+- [`is_ordered()`](https://tsibble.tidyverts.org/dev/reference/regular.md)
+  is now `FALSE` after `x[4:1, ]` and `vctrs::vec_slice(x, 4:1)`, and
+  when any key is out of order. Previously only the first key was
+  checked. `x[i, ]` gives the same warning as
+  [`slice()`](https://dplyr.tidyverse.org/reference/slice.html).
+- Fixed
+  [`guess_frequency()`](https://tsibble.tidyverts.org/dev/reference/guess_frequency.md)
+  and [`frequency()`](https://rdrr.io/r/stats/time.html) for data more
+  often than every minute (every 10 seconds is 6 per minute, not 10),
+  and for numeric indexes with steps other than 1 (every 2 years is 0.5
+  per year, not 2). [`as.ts()`](https://rdrr.io/r/stats/ts.html) now
+  also gives the right times for these numeric indexes.
+- `x[["t"]] <- value`, `x["t"] <- value` and `x[1, "t"] <- value` now
+  give a tibble when they change the key or index, as `x$t <- value`
+  does. `vctrs::vec_c(x, x)`, `vctrs::vec_rbind(x, x)` and
+  `vctrs::vec_slice(x, c(1, 1))` give a tibble when key and index pairs
+  are repeated. The first five gave an invalid tsibble.
+- The warning for unordered rows no longer suggests an empty column name
+  for a tsibble without a key.
+- [`vctrs::vec_slice()`](https://vctrs.r-lib.org/reference/vec_slice.html)
+  keeps an irregular tsibble irregular.
+- [`as_tsibble()`](https://tsibble.tidyverts.org/dev/reference/as-tsibble.md)
+  with a named `index` no longer checks the other columns, which gave an
+  error if one of them was `yearmon` or `yearqtr`.
+- Fixed
+  [`count_gaps()`](https://tsibble.tidyverts.org/dev/reference/count_gaps.md)
+  with `.start` or `.end` outside the times of the data. It left out
+  gaps or gave an error, while
+  [`scan_gaps()`](https://tsibble.tidyverts.org/dev/reference/scan_gaps.md)
+  and
+  [`fill_gaps()`](https://tsibble.tidyverts.org/dev/reference/fill_gaps.md)
+  were right.
+- Fixed the end date, number of rows and `Purpose` values in the help
+  for `tourism`, which includes 2017.
+  ([\#331](https://github.com/tidyverts/tsibble/issues/331))
+- Fixed the number of rows and the name of the `Count` column in the
+  help for `pedestrian`.
 
 ## tsibble 1.2.0
 
